@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Змейка</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>🐍 Змейка для двоих</h1>
+<p class="sub">Съешьте больше, не врезайтесь ни в стену, ни в змейку соперника</p>
+
+<div id="menu">
+  <div class="card">
+    <h2>Игра по сети</h2>
+    <div class="row">
+      <input id="room" placeholder="Код комнаты (например: class1)" maxlength="20">
+      <button id="btnOnline">Войти</button>
+    </div>
+    <div class="hint">Оба игрока открывают страницу и вводят один и тот же код комнаты.
+      Управление: стрелки или WASD.</div>
+    <div id="err"></div>
+  </div>
+  <div class="card">
+    <h2>Локально, на одной клавиатуре</h2>
+    <button id="btnLocal" class="secondary">Играть вдвоём</button>
+    <div class="hint"><span class="p0">Игрок 1 (зелёный)</span>: W A S D<br>
+      <span class="p1">Игрок 2 (оранжевый)</span>: стрелки</div>
+  </div>
+</div>
+
+<div id="game">
+  <div id="scores"><span class="p0" id="s0"></span><span class="p1" id="s1"></span></div>
+  <div id="wrap">
+    <canvas id="canvas" width="720" height="480"></canvas>
+    <div id="overlay" class="hidden"></div>
+  </div>
+  <div id="status"></div>
+  <div class="row controls">
+    <button id="btnMenu" class="secondary">В меню</button>
+  </div>
+</div>
+
+<script src="game.js"></script>
+<script src="client.js"></script>
+</body>
+</html>
