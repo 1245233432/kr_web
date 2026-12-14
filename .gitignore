@@ -1,4 +1,5 @@
-kr_1_web.pdf
-kr_1_web_док.docx
-~$_1_web_док.docx
-*.DS_Store
+*.pdf
+*.docx
+.DS_Store
+**/.DS_Store
+.vs/
