@@ -132,20 +132,6 @@
     if (ws && ws.readyState === 1) ws.send(JSON.stringify({ type: 'dir', dir }));
   }
 
-  // свайпы для телефона
-  let touch = null;
-  canvas.addEventListener('touchstart', e => {
-    touch = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-  }, { passive: true });
-  canvas.addEventListener('touchend', e => {
-    if (!touch || mode !== 'online') return;
-    const dx = e.changedTouches[0].clientX - touch.x;
-    const dy = e.changedTouches[0].clientY - touch.y;
-    if (Math.max(Math.abs(dx), Math.abs(dy)) < 20) return;
-    sendDir(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
-    touch = null;
-  });
-
   function rematch() {
     if (mode === 'local') startLocalRound();
     else if (mode === 'online' && ws && ws.readyState === 1) ws.send(JSON.stringify({ type: 'rematch' }));
